@@ -163,6 +163,9 @@ export function SearchForm({ onSearch, isLoading }: SearchFormProps) {
               { from: 'Berlin', to: 'Prague' },
               { from: 'Munich', to: 'Vienna' },
               { from: 'Amsterdam', to: 'Brussels' },
+              { from: 'Munich', to: 'Naples' },
+              { from: 'Vienna', to: 'Naples' },
+              { from: 'Naples', to: 'Prague' },
             ].map((route) => (
               <Badge
                 key={`${route.from}-${route.to}`}

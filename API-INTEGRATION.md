@@ -16,7 +16,7 @@ Create a `.env.local` file in the project root:
 
 ```env
 # Distribusion API Configuration
-DISTRIBUSION_API_KEY=n7ATNr14tXYbC7A7i5MZnBaG40L2g0FOJuLfhyJE
+DISTRIBUSION_API_KEY=your_api_key_here
 DISTRIBUSION_API_URL=https://api.distribusion.com/retailers/v4
 
 # Feature Flags

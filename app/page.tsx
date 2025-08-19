@@ -3,11 +3,23 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
-import { Leaf, Info } from 'lucide-react';
+import { Leaf, Info, Code2, Key, CheckCircle2 } from 'lucide-react';
+import Image from 'next/image';
 import { SearchForm } from '@/components/search/SearchForm';
 import { ResultsDisplay } from '@/components/results/ResultsDisplay';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { SearchParams, ComparisonResult } from '@/types';
 import axios from 'axios';
@@ -52,10 +64,70 @@ export default function Home() {
                 <p className="text-sm text-gray-600">Powered by Distribusion API</p>
               </div>
             </div>
-            <Badge variant="outline" className="hidden md:flex items-center gap-2">
-              <Info className="w-3 h-3" />
-              Demo Mode
-            </Badge>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Badge 
+                  variant="outline" 
+                  className="flex items-center gap-2 cursor-pointer hover:bg-gray-100 transition-colors text-xs md:text-sm"
+                >
+                  <Info className="w-3 h-3" />
+                  <span className="hidden sm:inline">Demo Mode</span>
+                  <span className="sm:hidden">Demo</span>
+                </Badge>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[500px]">
+                <DialogHeader>
+                  <DialogTitle className="flex items-center gap-2">
+                    <Code2 className="w-5 h-5 text-green-600" />
+                    Demo Mode - API Integration Ready
+                  </DialogTitle>
+                  <DialogDescription className="text-left pt-4 space-y-4">
+                    <div>
+                      This application is currently running in <strong>Demo Mode</strong> with realistic mock data that follows Distribusion's exact API structure.
+                    </div>
+                    
+                    <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                      <h4 className="font-semibold text-blue-900 mb-2 flex items-center gap-2">
+                        <Key className="w-4 h-4" />
+                        Ready for Production
+                      </h4>
+                      <p className="text-sm text-blue-800">
+                        The application is fully prepared for Distribusion's API integration. Simply provide a valid API key in the environment configuration to connect to live data.
+                      </p>
+                    </div>
+
+                    <div className="space-y-2">
+                      <h4 className="font-semibold flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-green-600" />
+                        Features Implemented:
+                      </h4>
+                      <ul className="text-sm space-y-1 ml-6">
+                        <li>• Full API client with authentication</li>
+                        <li>• Station code mapping for 15+ cities</li>
+                        <li>• Real-time route search functionality</li>
+                        <li>• CO₂ emissions calculations</li>
+                        <li>• Multi-modal transport comparison</li>
+                        <li>• Error handling & graceful fallbacks</li>
+                      </ul>
+                    </div>
+
+                    <div className="bg-gray-50 rounded-lg p-3">
+                      <p className="text-xs text-gray-600 font-mono">
+                        Environment: USE_REAL_API=false<br/>
+                        To enable: Set USE_REAL_API=true with valid API credentials
+                      </p>
+                    </div>
+                  </DialogDescription>
+                </DialogHeader>
+                <DialogFooter>
+                  <DialogClose asChild>
+                    <Button variant="outline" className="w-full sm:w-auto">
+                      Got it
+                    </Button>
+                  </DialogClose>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
           </div>
         </div>
       </header>
@@ -163,7 +235,24 @@ export default function Home() {
             </div>
           </div>
           <div className="mt-8 pt-8 border-t text-center text-sm text-gray-600">
-            <p>© 2025 Green Route Optimizer - Built for Distribusion by Soheyl Daliraan</p>
+            <p className="flex items-center justify-center gap-2">
+              © 2025 Green Route Optimizer - Built for Distribusion by{' '}
+              <a 
+                href="https://soheyl-daliraan.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-green-600 hover:text-green-700 font-medium underline decoration-dotted underline-offset-2 transition-colors"
+              >
+                <Image 
+                  src="/soheyl-avatar.png" 
+                  alt="Soheyl Daliraan" 
+                  width={24}
+                  height={24}
+                  className="rounded-full border border-gray-300"
+                />
+                Soheyl Daliraan
+              </a>
+            </p>
           </div>
         </div>
       </footer>

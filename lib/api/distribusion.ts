@@ -6,7 +6,7 @@ import { CITY_MAP, SUPPORTED_CITIES } from '@/lib/constants/cities';
 // Check if we should use the real API or mock data
 const USE_REAL_API = process.env.USE_REAL_API === 'true';
 const DISTRIBUSION_API_URL = process.env.DISTRIBUSION_API_URL || 'https://api.demo.distribusion.com/retailers/v4';
-const API_KEY = process.env.DISTRIBUSION_API_KEY || 'demo_key';
+const API_KEY = process.env.DISTRIBUSION_API_KEY;
 
 export class DistribusionAPI {
   private apiClient = axios.create({
@@ -100,7 +100,6 @@ export class DistribusionAPI {
           console.log('📝 Based on docs: https://api.demo.distribusion.com/doc/openapi/');
         } else if (error.response?.status === 401) {
           console.log('🔐 Authentication error (401). API Key might be invalid.');
-          console.log('📝 Current API Key:', API_KEY?.substring(0, 10) + '...');
         } else if (error.response?.status === 403) {
           console.log('🔐 Forbidden (403). API Key might not have access to this endpoint.');
         } else if (error.response?.status === 400) {

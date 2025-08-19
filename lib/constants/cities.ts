@@ -64,6 +64,7 @@ export const CITIES_BY_COUNTRY = SUPPORTED_CITIES.reduce((acc, city) => {
 export const COUNTRY_FLAGS: Record<string, string> = {
   'Germany': '🇩🇪',
   'Austria': '🇦🇹',
+  'Italy': '🇮🇹',
   'Czech Republic': '🇨🇿',
   'Netherlands': '🇳🇱',
   'Belgium': '🇧🇪',

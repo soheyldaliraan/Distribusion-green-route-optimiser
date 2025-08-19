@@ -19,6 +19,11 @@ export const metadata: Metadata = {
   description: "Compare transportation options and their environmental impact. Find the most sustainable way to travel with real-time CO2 emissions data powered by Distribusion.",
   keywords: "sustainable travel, CO2 emissions, bus travel, green transportation, Distribusion, route comparison",
   authors: [{ name: "Green Route Optimizer" }],
+  icons: {
+    icon: '/favicon.png',
+    shortcut: '/favicon.png',
+    apple: '/favicon.png',
+  },
   openGraph: {
     title: "Green Route Optimizer",
     description: "Find the most sustainable way to travel",

@@ -73,7 +73,7 @@ The application is **API-ready** with full integration infrastructure based on t
 ```env
 # Environment variables ready for production API
 DISTRIBUSION_API_URL=https://api.demo.distribusion.com/retailers/v4
-DISTRIBUSION_API_KEY=n7ATNr14tXYbC7A7i5MZnBaG40L2g0FOJuLfhyJE
+DISTRIBUSION_API_KEY=your_api_key_here
 USE_REAL_API=false  # Set to true when API endpoints are confirmed
 ```
 
@@ -163,7 +163,15 @@ The application now includes **full Distribusion API integration**:
 
 **Germany:** Berlin, Munich, Hamburg, Frankfurt, Cologne, Stuttgart, Dresden, Leipzig, Düsseldorf, Nuremberg
 
-**International:** Vienna (AT), Salzburg (AT), Prague (CZ), Amsterdam (NL), Brussels (BE)
+**Austria:** Vienna, Salzburg
+
+**Italy:** Naples, Porta di Massa
+
+**Czech Republic:** Prague
+
+**Netherlands:** Amsterdam
+
+**Belgium:** Brussels
 
 ⚡ **API Features:**
 - Uses Distribusion Retailers API v4
