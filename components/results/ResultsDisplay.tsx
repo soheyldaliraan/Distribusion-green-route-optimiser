@@ -19,7 +19,7 @@ interface ResultsDisplayProps {
 type SortOption = 'price' | 'emissions' | 'duration' | 'departure';
 
 export function ResultsDisplay({ routes, onRouteSelect }: ResultsDisplayProps) {
-  const [selectedRoute, setSelectedRoute] = useState<Route | null>(null);
+  const [selectedRoute, setSelectedRoute] = useState<Route | undefined>(undefined);
   const [selectedMode, setSelectedMode] = useState<TransportMode | 'all'>('all');
   const [sortBy, setSortBy] = useState<SortOption>('emissions');
 
